@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Allow crawling of all content
+Disallow:
+
+# Crawl-delay for heavy crawlers
+Crawl-delay: 10
+
+# Sitemap location
+Sitemap: https://2027.icvns.com/sitemap.xml
