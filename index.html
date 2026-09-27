@@ -12,7 +12,7 @@
     <meta name="author" content="ICVNS 2027 Organizing Committee">
     <meta name="robots" content="index, follow">
     <meta http-equiv="content-language" content="en-US">
-    <meta name="theme-color" content="#f2ece2">
+    <meta name="theme-color" content="#0a2540">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="static/favicon/favicon-96x96.png" sizes="96x96" />
@@ -42,35 +42,29 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 
     <style>
         :root {
-            /* Color — flag of Belgrade: red ground, blue sky, white walls and rivers,
-               with the white read as a very light brown */
-            --paper: #f2ece2;
-            --ink: #142842;
-            --ink-muted: #59657a;
-            --rule: #ded4c5;
-            --accent: #a62a2e;
-            --accent-deep: #852024;
-            --river: #4a76a0;
-            --tint: #e7ddcd;
+            /* Palette */
+            --navy: #0a2540;
+            --navy-soft: #10365c;
+            --blue: #1c64d8;
+            --blue-dark: #1550b0;
+            --amber: #f5b942;
+            --ink: #1f2a3d;
+            --muted: #5b6b82;
+            --line: #e3e8f0;
+            --bg-soft: #f5f8fc;
+            --white: #ffffff;
 
-            /* Type */
-            --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
             --sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", system-ui, sans-serif;
 
-            /* 8px spacing scale */
-            --s1: 8px;
-            --s2: 16px;
-            --s3: 24px;
-            --s4: 32px;
-            --s6: 48px;
-            --s8: 64px;
+            /* Sharp, editorial look: no rounded corners, no blur shadows */
+            --frame: rgba(10, 37, 64, 0.14);
 
-            --gutter: 32px;
-            --measure: 66ch;
+            --gutter: 24px;
+            --measure: 68ch;
         }
 
         *,
@@ -81,7 +75,6 @@
 
         html {
             -webkit-text-size-adjust: 100%;
-            /* animate the jump when a nav anchor is clicked */
             scroll-behavior: smooth;
         }
 
@@ -91,50 +84,48 @@
             }
         }
 
-        :target,
-        .section,
-        .hero {
-            scroll-margin-top: var(--s4);
+        section,
+        footer {
+            scroll-margin-top: 84px;
         }
 
         body {
             margin: 0;
-            background: var(--paper);
+            background: var(--white);
             color: var(--ink);
             font-family: var(--sans);
             font-size: 16px;
-            line-height: 1.6;
-            font-weight: 400;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            /* the offset amber frames extend past the image edge; clip, don't scroll */
+            overflow-x: clip;
         }
 
         h1,
         h2,
-        h3,
-        h4 {
-            font-family: var(--serif);
-            font-weight: 600;
+        h3 {
             margin: 0;
-            line-height: 1.2;
-            letter-spacing: -0.01em;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            color: var(--navy);
         }
 
         h1 {
-            font-size: clamp(30px, 5.2vw, 44px);
-            line-height: 1.15;
-            letter-spacing: -0.02em;
+            font-size: clamp(32px, 5vw, 52px);
         }
 
         h2 {
-            font-size: 24px;
+            font-size: clamp(24px, 3vw, 32px);
         }
 
         h3 {
-            font-size: 17px;
+            font-size: 18px;
+            font-weight: 700;
         }
 
         p {
-            margin: 0 0 var(--s2);
-            max-width: var(--measure);
+            margin: 0 0 16px;
         }
 
         p:last-child {
@@ -142,19 +133,19 @@
         }
 
         a {
-            color: var(--accent);
-            text-decoration: underline;
-            text-underline-offset: 2px;
-            text-decoration-thickness: 1px;
+            color: var(--blue);
+            text-decoration: none;
         }
 
         a:hover {
-            color: var(--accent-deep);
+            color: var(--blue-dark);
+            text-decoration: underline;
+            text-underline-offset: 3px;
         }
 
         a:focus-visible,
-        .button:focus-visible {
-            outline: 2px solid var(--accent);
+        .btn:focus-visible {
+            outline: 2px solid var(--blue);
             outline-offset: 3px;
         }
 
@@ -164,11 +155,9 @@
             display: block;
         }
 
-        /* ---- Layout ---- */
-
         .wrap {
             width: 100%;
-            max-width: 1120px;
+            max-width: 1140px;
             margin: 0 auto;
             padding: 0 var(--gutter);
         }
@@ -177,66 +166,50 @@
             position: absolute;
             left: -9999px;
             top: 0;
-            background: var(--paper);
-            color: var(--accent);
-            padding: var(--s1) var(--s2);
-            z-index: 10;
+            background: var(--navy);
+            color: var(--white);
+            padding: 10px 16px;
+            z-index: 100;
         }
 
         .skip-link:focus {
-            left: var(--gutter);
-            top: var(--s1);
+            left: 0;
         }
 
-        /* ---- Eyebrow / label type ---- */
-
-        .eyebrow {
-            font-family: var(--sans);
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin: 0 0 var(--s2);
-        }
-
-        .label {
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--ink-muted);
-            margin: 0 0 var(--s1);
-        }
-
-        /* ---- Masthead ---- */
+        /* ---- Top navigation ---- */
 
         .masthead {
-            border-bottom: 1px solid var(--rule);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: var(--white);
+            border-bottom: 1px solid var(--line);
         }
 
         .masthead .wrap {
             display: flex;
             flex-wrap: wrap;
-            align-items: baseline;
+            align-items: center;
             justify-content: space-between;
-            gap: var(--s2) var(--s4);
-            padding-top: var(--s3);
-            padding-bottom: var(--s3);
+            gap: 12px 24px;
+            padding-top: 14px;
+            padding-bottom: 14px;
         }
 
         .wordmark {
-            font-family: var(--sans);
-            font-size: 15px;
-            font-weight: 600;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            color: var(--ink);
-            text-decoration: none;
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            color: var(--navy);
         }
 
         .wordmark:hover {
-            color: var(--ink);
+            text-decoration: none;
+            color: var(--navy);
+        }
+
+        .wordmark .year {
+            color: var(--blue);
         }
 
         .masthead nav ul {
@@ -245,155 +218,298 @@
             padding: 0;
             display: flex;
             flex-wrap: wrap;
-            gap: var(--s3);
+            align-items: center;
+            gap: 4px 24px;
         }
 
         .masthead nav a {
             font-size: 14px;
+            font-weight: 500;
             color: var(--ink);
-            text-decoration: none;
         }
 
         .masthead nav a:hover {
-            color: var(--accent);
-            text-decoration: underline;
-            text-underline-offset: 3px;
+            color: var(--blue);
+            text-decoration: none;
+        }
+
+        .nav-cta {
+            display: inline-block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--white);
+            background: var(--blue);
+            padding: 8px 16px;
+        }
+
+        .nav-cta:hover {
+            background: var(--blue-dark);
+            color: var(--white);
+            text-decoration: none;
         }
 
         /* ---- Hero ---- */
 
         .hero {
-            padding: var(--s8) 0;
-            border-bottom: 1px solid var(--rule);
+            background-color: var(--navy);
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(155deg, rgba(16, 54, 92, 0) 55%, rgba(16, 54, 92, 0.85) 100%);
+            background-size: 64px 64px, 64px 64px, cover;
+            border-bottom: 4px solid var(--amber);
+            color: var(--white);
+            padding: 80px 0 88px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        @media (min-width: 920px) {
+            .hero-grid {
+                grid-template-columns: 1.15fr 0.85fr;
+                gap: 64px;
+            }
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--navy);
+            background: var(--amber);
+            padding: 7px 14px;
+            margin-bottom: 24px;
         }
 
         .hero h1 {
-            max-width: 20ch;
+            color: var(--white);
+            max-width: 18ch;
         }
 
         .hero .lede {
-            margin-top: var(--s3);
-            font-size: 17px;
-            color: var(--ink-muted);
-            max-width: 60ch;
+            margin-top: 20px;
+            font-size: 18px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.82);
+            max-width: 54ch;
         }
 
-        .facts {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: var(--s4);
-            margin-top: var(--s6);
-            padding-top: var(--s4);
-            border-top: 1px solid var(--rule);
+        .hero .lede a {
+            color: var(--white);
+            text-decoration: underline;
+            text-underline-offset: 3px;
         }
 
-        .facts .value {
-            font-size: 17px;
-            margin: 0;
+        .hero .lede a:hover {
+            color: var(--amber);
         }
 
-        .facts .value .sub {
-            display: block;
-            color: var(--ink-muted);
-            font-size: 15px;
-        }
-
-        .button-row {
-            margin-top: var(--s6);
+        .hero-facts {
             display: flex;
             flex-wrap: wrap;
-            gap: var(--s2);
+            gap: 0;
+            margin-top: 36px;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .fact-chip {
+            padding: 16px 28px 16px 0;
+            margin-right: 28px;
+        }
+
+        .fact-chip + .fact-chip {
+            border-left: 1px solid rgba(255, 255, 255, 0.3);
+            padding-left: 28px;
+        }
+
+        .fact-chip .k {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 2px;
+        }
+
+        .fact-chip .v {
+            display: block;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .fact-chip .s {
+            display: block;
+            font-size: 13px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        .btn-row {
+            margin-top: 32px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
             align-items: center;
         }
 
-        .button {
+        .btn {
             display: inline-block;
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: 0.08em;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
             text-transform: uppercase;
-            color: var(--accent);
-            border: 1px solid var(--accent);
-            padding: 12px var(--s3);
+            padding: 14px 26px;
+            text-decoration: none;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--amber);
+            color: var(--navy);
+        }
+
+        .btn-primary:hover {
+            background: #ffc95e;
+            color: var(--navy);
             text-decoration: none;
         }
 
-        .button:hover {
-            background: var(--accent);
-            color: var(--paper);
+        .btn-ghost {
+            border-color: rgba(255, 255, 255, 0.6);
+            color: var(--white);
         }
 
-        .status {
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .btn-note {
             font-size: 13px;
-            color: var(--ink-muted);
-        }
-
-
-        /* ---- Hero illustration ---- */
-
-        .hero-top {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: var(--s6);
-            align-items: center;
-        }
-
-        @media (min-width: 900px) {
-            .hero-top {
-                grid-template-columns: 1.05fr 1fr;
-                gap: var(--s8);
-            }
+            color: rgba(255, 255, 255, 0.6);
         }
 
         .hero-art {
             margin: 0;
         }
 
+        .hero-art .frame {
+            position: relative;
+        }
+
+        .hero-art .frame::before,
+        .hero-art .frame::after {
+            content: "";
+            position: absolute;
+            border: 2px solid var(--amber);
+        }
+
+        .hero-art .frame::before {
+            top: 16px;
+            left: 16px;
+            right: -16px;
+            bottom: -16px;
+        }
+
+        .hero-art .frame::after {
+            top: 32px;
+            left: 32px;
+            right: -32px;
+            bottom: -32px;
+            border-color: rgba(245, 185, 66, 0.55);
+        }
+
         .hero-art img {
-            display: block;
+            position: relative;
+            z-index: 1;
             width: 100%;
-            height: auto;
         }
 
         .hero-art figcaption {
-            margin-top: var(--s2);
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--ink-muted);
+            margin-top: 48px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
         }
 
         /* ---- Sections ---- */
 
         .section {
-            padding: var(--s8) 0;
-            border-bottom: 1px solid var(--rule);
+            padding: 72px 0;
         }
 
-        .section > .wrap > h2 {
-            margin-bottom: var(--s3);
+        .section.tinted {
+            background: var(--bg-soft);
+        }
+
+        .section-head {
+            max-width: 720px;
+            margin-bottom: 40px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--blue);
+            margin: 0 0 10px;
+        }
+
+        .section-head h2::after {
+            content: "";
+            display: block;
+            width: 48px;
+            height: 4px;
+            background: var(--amber);
+            margin-top: 14px;
         }
 
         .section-body > * + * {
-            margin-top: var(--s2);
+            margin-top: 16px;
         }
 
-        /* Two-column section: heading rail + content */
-        .cols {
+        .prose {
+            max-width: var(--measure);
+        }
+
+        /* ---- Cards ---- */
+
+        .card {
+            background: var(--white);
+            border: 1px solid var(--frame);
+            border-top: 4px solid var(--navy);
+            padding: 28px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+        }
+
+        .card-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: var(--s3);
+            gap: 24px;
         }
 
-        @media (min-width: 800px) {
-            .cols {
-                grid-template-columns: 3fr 8fr;
-                gap: var(--s6);
+        @media (min-width: 720px) {
+            .card-grid.two {
+                grid-template-columns: 1fr 1fr;
             }
         }
 
-        /* ---- Tables & lists ---- */
+        /* ---- Dates table ---- */
 
         .table-scroll {
             overflow-x: auto;
@@ -404,49 +520,61 @@
             width: 100%;
             max-width: 720px;
             font-size: 15px;
+            background: var(--white);
+            border: 1px solid var(--frame);
         }
 
         caption {
             text-align: left;
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--ink-muted);
-            padding-bottom: var(--s2);
+            font-size: 13px;
+            color: var(--muted);
+            padding-bottom: 12px;
         }
 
         th,
         td {
             text-align: left;
-            padding: 12px 0;
-            border-bottom: 1px solid var(--rule);
-            vertical-align: baseline;
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        tbody tr:last-child th,
+        tbody tr:last-child td {
+            border-bottom: none;
         }
 
         thead th {
-            font-family: var(--sans);
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 0.12em;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
-            color: var(--ink-muted);
-            padding-bottom: var(--s1);
+            color: var(--muted);
+            background: var(--bg-soft);
         }
 
         tbody th {
-            font-weight: 500;
-            padding-right: var(--s4);
+            font-weight: 600;
+            color: var(--ink);
+            white-space: nowrap;
         }
 
-        td.tba {
-            color: var(--ink-muted);
+        tbody tr:hover {
+            background: var(--bg-soft);
         }
 
-        .plain-list {
-            list-style: none;
-            margin: 0;
-            padding: 0;
+        .pill-tba {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+            background: var(--bg-soft);
+            border: 1px solid var(--line);
+            padding: 3px 12px;
+        }
+
+        .date-set {
+            font-weight: 700;
+            color: var(--blue);
         }
 
         /* ---- People ---- */
@@ -454,44 +582,50 @@
         .people {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: var(--s4) var(--s4);
+            gap: 24px;
             margin: 0;
             padding: 0;
             list-style: none;
         }
 
-        .person .name {
-            font-family: var(--serif);
-            font-size: 17px;
-            font-weight: 600;
-            margin: 0;
-        }
-
-        .person .affil {
-            font-size: 14px;
-            color: var(--ink-muted);
-            margin: 4px 0 0;
+        .person {
+            background: var(--white);
+            border: 1px solid var(--frame);
+            padding: 24px;
+            text-align: center;
         }
 
         .person img {
             width: 96px;
             height: 96px;
-            margin-bottom: var(--s2);
-            background: var(--tint);
-            border: 1px solid var(--rule);
+            margin: 0 auto 16px;
             object-fit: cover;
-            /* faces sit high in a portrait; bias the crop upward */
             object-position: 50% 25%;
+            border: 1px solid var(--frame);
+        }
+
+        .person .name {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--navy);
+            margin: 0;
+        }
+
+        .person .affil {
+            font-size: 13px;
+            color: var(--muted);
+            margin: 6px 0 0;
+            line-height: 1.5;
         }
 
         .subsection + .subsection {
-            margin-top: var(--s6);
-            padding-top: var(--s6);
-            border-top: 1px solid var(--rule);
+            margin-top: 48px;
         }
 
         .subsection h3 {
-            margin-bottom: var(--s3);
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--line);
         }
 
         /* ---- Venue ---- */
@@ -499,85 +633,121 @@
         .venue-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: var(--s4);
+            gap: 24px;
         }
 
-        @media (min-width: 800px) {
+        @media (min-width: 860px) {
             .venue-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: var(--s6);
+                grid-template-columns: 5fr 7fr;
             }
         }
 
-        .map-frame {
-            width: 100%;
-            height: 340px;
-            border: 1px solid var(--rule);
-            display: block;
-            /* OSM tiles are pure white; warm them slightly to sit on the paper */
-            filter: sepia(7%) saturate(0.96);
+        .label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--blue);
+            margin: 0 0 8px;
         }
 
         address {
             font-style: normal;
+            line-height: 1.7;
+        }
+
+        .map-frame {
+            width: 100%;
+            height: 100%;
+            min-height: 360px;
+            border: 1px solid var(--frame);
+            display: block;
         }
 
         /* ---- Sponsors ---- */
 
-        .sponsors {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: var(--s4);
-            list-style: none;
-            margin: 0;
-            padding: 0;
+        .sponsor-card a {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .sponsor-card a:hover {
+            color: var(--blue);
+        }
+
+        .sponsor-card .role {
+            font-size: 14px;
+            color: var(--muted);
+            margin-top: 6px;
         }
 
         /* ---- Footer ---- */
 
         footer {
-            padding: var(--s6) 0 var(--s8);
+            background: var(--navy);
+            color: rgba(255, 255, 255, 0.75);
+            padding: 40px 0;
         }
 
         footer .wrap {
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
-            gap: var(--s2) var(--s4);
-            font-size: 13px;
-            color: var(--ink-muted);
+            gap: 8px 32px;
+            font-size: 14px;
         }
 
         footer p {
             margin: 0;
         }
 
-        @media (max-width: 640px) {
-            :root {
-                --gutter: 20px;
-                --s8: 48px;
-            }
+        footer strong {
+            color: var(--white);
+            font-weight: 700;
+        }
 
+        @media (max-width: 720px) {
             .masthead .wrap {
                 display: block;
             }
 
             .masthead nav ul {
-                display: block;
-                margin-top: var(--s2);
+                margin-top: 12px;
+                gap: 4px 16px;
             }
 
-            .masthead nav li + li {
-                margin-top: 4px;
+            .hero {
+                padding: 48px 0 56px;
+            }
+
+            .fact-chip {
+                padding: 14px 0;
+                margin-right: 0;
+                width: 100%;
+            }
+
+            .fact-chip + .fact-chip {
+                border-left: none;
+                border-top: 1px solid rgba(255, 255, 255, 0.3);
+                padding-left: 0;
+            }
+
+            .section {
+                padding: 56px 0;
             }
         }
 
         @media print {
-            .masthead nav,
-            .button-row {
+            .masthead,
+            .btn-row {
                 display: none;
             }
         }
+
+	.nav-cta {
+			color: #FFFFFF !important;
+		}
     </style>
 </head>
 
@@ -586,7 +756,7 @@
 
     <header class="masthead">
         <div class="wrap">
-            <a class="wordmark" href="/">ICVNS 2027</a>
+            <a class="wordmark" href="/">ICVNS <span class="year">2027</span></a>
             <nav aria-label="Primary">
                 <ul>
                     <li><a href="#about">About</a></li>
@@ -595,6 +765,7 @@
                     <li><a href="#publications">Publications</a></li>
                     <li><a href="#committees">Committees</a></li>
                     <li><a href="#contact">Contact</a></li>
+                    <li><a class="nav-cta" href="#dates">Save the date</a></li>
                 </ul>
             </nav>
         </div>
@@ -605,41 +776,40 @@
         <!-- Hero -->
         <section class="hero">
             <div class="wrap">
-                <div class="hero-top">
-                    <div class="hero-text">
-                        <p class="eyebrow">12th edition &middot; Save the date</p>
+                <div class="hero-grid">
+                    <div>
+                        <span class="badge">12th edition · Belgrade, Serbia</span>
                         <h1>International Conference on Variable Neighborhood Search</h1>
                         <p class="lede">Held jointly with the <a href="https://www.mi.sanu.ac.rs/~ai_conf/"
                                 target="_blank" rel="noopener">Artificial Intelligence Conference</a> of the Serbian
                             Academy of Sciences and Arts.</p>
+
+                        <div class="hero-facts">
+                            <div class="fact-chip">
+                                <span class="k">Dates</span>
+                                <span class="v">5–8 October 2027</span>
+                            </div>
+                            <div class="fact-chip">
+                                <span class="k">Venue</span>
+                                <span class="v">Serbian Academy of Sciences and Arts</span>
+                                <span class="s">Knez Mihailova 35, Belgrade</span>
+                            </div>
+                        </div>
+
+                        <div class="btn-row">
+                            <a class="btn btn-primary" href="#dates">Important dates</a>
+                            <a class="btn btn-ghost" href="#about">About the conference</a>
+                            <span class="btn-note">Call for papers and registration to be announced.</span>
+                        </div>
                     </div>
 
                     <figure class="hero-art">
-                        <img src="static/images/oil.jpg" width="680" height="376"
-                            alt="Line illustration of Belgrade: the Victor monument and the crenellated wall and tower of Kalemegdan Fortress on the left, the Church of Saint Sava on the right, above the river.">
-                        <figcaption>Kalemegdan Fortress &middot; Church of Saint Sava</figcaption>
+                        <div class="frame">
+                            <img src="static/images/oil.jpg" width="680" height="548"
+                                alt="Painting of the Belgrade cityscape in blue and ochre tones.">
+                        </div>
+                        <figcaption>ICVNS 2027 · Belgrade</figcaption>
                     </figure>
-                </div>
-
-                <div class="facts">
-                    <div>
-                        <p class="label">Dates</p>
-                        <p class="value">5–8 October 2027</p>
-                    </div>
-                    <div>
-                        <p class="label">Location</p>
-                        <p class="value">Belgrade, Serbia</p>
-                    </div>
-                    <div>
-                        <p class="label">Venue</p>
-                        <p class="value">Serbian Academy of Sciences and Arts<span class="sub">Knez Mihailova 35</span>
-                        </p>
-                    </div>
-                </div>
-
-                <div class="button-row">
-                    <a class="button" href="#dates">Important dates</a>
-                    <span class="status">Call for papers and registration to be announced.</span>
                 </div>
             </div>
         </section>
@@ -647,39 +817,35 @@
         <!-- About -->
         <section class="section" id="about">
             <div class="wrap">
-                <div class="cols">
-                    <div>
-                        <p class="eyebrow">About</p>
-                        <h2>ICVNS 2027</h2>
-                    </div>
-                    <div class="section-body">
-                        <p>The International Conference on Variable Neighborhood Search brings together researchers and
-                            practitioners working in optimization, heuristics and metaheuristics. It is the main forum
-                            for advances in <strong>Variable Neighborhood Search (VNS)</strong> and its applications
-                            across combinatorial and global optimization, machine learning, logistics and scheduling.</p>
-                        <p>The twelfth edition will be held in <strong>Belgrade, Serbia, from 5 to 8 October 2027</strong>,
-                            at the Serbian Academy of Sciences and Arts. It is organized jointly with the <a
-                                href="https://www.mi.sanu.ac.rs/~ai_conf/" target="_blank" rel="noopener">Artificial
-                                Intelligence Conference</a>, held at the same venue.</p>
-                        <p>Details on the call for papers, submission format, registration and programme will be
-                            published on this page as they are confirmed.</p>
-                    </div>
+                <div class="section-head">
+                    <p class="eyebrow">About</p>
+                    <h2>Welcome to ICVNS 2027</h2>
+                </div>
+                <div class="section-body prose">
+                    <p>The International Conference on Variable Neighborhood Search brings together researchers and
+                        practitioners working in optimization, heuristics and metaheuristics. It is the main forum
+                        for advances in <strong>Variable Neighborhood Search (VNS)</strong> and its applications
+                        across combinatorial and global optimization, machine learning, logistics and scheduling.</p>
+                    <p>The twelfth edition will be held in <strong>Belgrade, Serbia, from 5 to 8 October 2027</strong>,
+                        at the Serbian Academy of Sciences and Arts. It is organized jointly with the <a
+                            href="https://www.mi.sanu.ac.rs/~ai_conf/" target="_blank" rel="noopener">Artificial
+                            Intelligence Conference</a>, held at the same venue.</p>
+                    <p>Details on the call for papers, submission format, registration and programme will be
+                        published on this page as they are confirmed.</p>
                 </div>
             </div>
         </section>
 
         <!-- Plenary talk -->
-        <section class="section" id="plenary">
+        <section class="section tinted" id="plenary">
             <div class="wrap">
-                <div class="cols">
-                    <div>
-                        <p class="eyebrow">Programme</p>
-                        <h2>Plenary talk</h2>
-                    </div>
-                    <div class="section-body">
-                        <p>The plenary speaker for ICVNS 2027 is to be determined. The name, title and abstract of the
-                            talk will be published here once confirmed.</p>
-                    </div>
+                <div class="section-head">
+                    <p class="eyebrow">Programme</p>
+                    <h2>Plenary talk</h2>
+                </div>
+                <div class="section-body prose">
+                    <p>The plenary speaker for ICVNS 2027 is to be determined. The name, title and abstract of the
+                        talk will be published here once confirmed.</p>
                 </div>
             </div>
         </section>
@@ -687,86 +853,78 @@
         <!-- Important dates -->
         <section class="section" id="dates">
             <div class="wrap">
-                <div class="cols">
-                    <div>
-                        <p class="eyebrow">Calendar</p>
-                        <h2>Important dates</h2>
-                    </div>
-                    <div class="section-body">
-                        <div class="table-scroll">
-                            <table>
-                                <caption>Deadlines will be confirmed closer to the conference</caption>
-                                <thead>
-                                    <tr>
-                                        <th scope="col">Milestone</th>
-                                        <th scope="col">Date</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <th scope="row">Submissions open</th>
-                                        <td class="tba">To be announced</td>
-                                    </tr>
-                                    <tr>
-                                        <th scope="row">Submission deadline</th>
-                                        <td class="tba">To be announced</td>
-                                    </tr>
-                                    <tr>
-                                        <th scope="row">Notification of acceptance</th>
-                                        <td class="tba">To be announced</td>
-                                    </tr>
-                                    <tr>
-                                        <th scope="row">Registration opens</th>
-                                        <td class="tba">To be announced</td>
-                                    </tr>
-                                    <tr>
-                                        <th scope="row">Conference</th>
-                                        <td>5–8 October 2027</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
+                <div class="section-head">
+                    <p class="eyebrow">Calendar</p>
+                    <h2>Important dates</h2>
+                </div>
+                <div class="table-scroll">
+                    <table>
+                        <caption>Deadlines will be confirmed closer to the conference.</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Milestone</th>
+                                <th scope="col">Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Submissions open</th>
+                                <td><span class="pill-tba">To be announced</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Submission deadline</th>
+                                <td><span class="pill-tba">To be announced</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Notification of acceptance</th>
+                                <td><span class="pill-tba">To be announced</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Registration opens</th>
+                                <td><span class="pill-tba">To be announced</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Conference</th>
+                                <td class="date-set">5–8 October 2027</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </section>
 
         <!-- Venue -->
-        <section class="section" id="venue">
+        <section class="section tinted" id="venue">
             <div class="wrap">
-                <div class="cols">
-                    <div>
-                        <p class="eyebrow">Location</p>
-                        <h2>Venue</h2>
-                    </div>
-                    <div class="section-body">
-                        <div class="venue-grid">
-                            <div>
-                                <p class="label">Address</p>
-                                <address>
-                                    Serbian Academy of Sciences and Arts<br>
-                                    Knez Mihailova 35<br>
-                                    11000 Belgrade<br>
-                                    Serbia
-                                </address>
-                                <p style="margin-top:var(--s3)"><a
-                                        href="https://www.openstreetmap.org/?mlat=44.8163&amp;mlon=20.4585#map=17/44.8163/20.4585"
-                                        target="_blank" rel="noopener">Open in OpenStreetMap</a></p>
+                <div class="section-head">
+                    <p class="eyebrow">Location</p>
+                    <h2>Venue</h2>
+                </div>
+                <div class="venue-grid">
+                    <div class="card">
+                        <p class="label">Address</p>
+                        <address>
+                            Serbian Academy of Sciences and Arts<br>
+                            Knez Mihailova 35<br>
+                            11000 Belgrade<br>
+                            Serbia
+                        </address>
+                        <p style="margin-top:16px"><a
+                                href="https://www.openstreetmap.org/?mlat=44.8163&amp;mlon=20.4585#map=17/44.8163/20.4585"
+                                target="_blank" rel="noopener">Open in OpenStreetMap →</a></p>
 
-                                <p class="label" style="margin-top:var(--s4)">Getting there</p>
-                                <p>The Academy stands on Knez Mihailova, the pedestrian street at the centre of the old
-                                    town, a short walk from Republic Square and Kalemegdan Fortress. Numerous bus and
-                                    tram lines stop at Studentski trg and Zeleni venac, both within five minutes on
-                                    foot.</p>
-                                <p>Belgrade Nikola Tesla Airport (BEG) is roughly 20&nbsp;km west of the centre, served
-                                    by taxi and by city bus line A1 to Slavija.</p>
-                            </div>
-                            <div>
-                                <iframe class="map-frame" title="Map showing the Serbian Academy of Sciences and Arts, Knez Mihailova 35, Belgrade"
-                                    loading="lazy"
-                                    src="https://www.openstreetmap.org/export/embed.html?bbox=20.4505%2C44.8125%2C20.4665%2C44.8200&amp;layer=mapnik&amp;marker=44.8163%2C20.4585"></iframe>
-                            </div>
-                        </div>
+                        <p class="label" style="margin-top:28px">Getting there</p>
+                        <p>The Academy stands on Knez Mihailova, the pedestrian street at the centre of the old
+                            town, a short walk from Republic Square and Kalemegdan Fortress. Numerous bus and
+                            tram lines stop at Studentski trg and Zeleni venac, both within five minutes on
+                            foot.</p>
+                        <p>Belgrade Nikola Tesla Airport (BEG) is roughly 20&nbsp;km west of the centre, served
+                            by taxi and by city bus line A1 to Slavija.</p>
+                    </div>
+                    <div>
+                        <iframe class="map-frame" title="Map showing the Serbian Academy of Sciences and Arts, Knez Mihailova 35, Belgrade"
+                            loading="lazy"
+                            src="https://www.openstreetmap.org/export/embed.html?bbox=20.4505%2C44.8125%2C20.4665%2C44.8200&amp;layer=mapnik&amp;marker=44.8163%2C20.4585"></iframe>
                     </div>
                 </div>
             </div>
@@ -775,141 +933,123 @@
         <!-- Publications -->
         <section class="section" id="publications">
             <div class="wrap">
-                <div class="cols">
-                    <div>
-                        <p class="eyebrow">Output</p>
-                        <h2>Publications &amp; dissemination</h2>
+                <div class="section-head">
+                    <p class="eyebrow">Output</p>
+                    <h2>Publications &amp; dissemination</h2>
+                </div>
+                <div class="card-grid two">
+                    <div class="card">
+                        <h3>Book of abstracts</h3>
+                        <p>Accepted abstracts will be collected in a book of abstracts, published ahead of the
+                            conference and made available here as a PDF. Details to be announced.</p>
                     </div>
-                    <div class="section-body">
-
-                        <div class="subsection">
-                            <h3>Book of abstracts</h3>
-                            <p>Accepted abstracts will be collected in a book of abstracts, published ahead of the
-                                conference and made available here as a PDF. Details to be announced.</p>
-                        </div>
-
-                        <div class="subsection">
-                            <h3>LNCS post-conference volume</h3>
-                            <p>As in previous editions, selected full papers will be invited to a post-conference volume
-                                in Springer&rsquo;s <cite>Lecture Notes in Computer Science</cite> series. Page limits,
-                                submission arrangements and deadlines are to be announced.</p>
-                        </div>
-
+                    <div class="card">
+                        <h3>LNCS post-conference volume</h3>
+                        <p>As in previous editions, selected full papers will be invited to a post-conference volume
+                            in Springer&rsquo;s <cite>Lecture Notes in Computer Science</cite> series. Page limits,
+                            submission arrangements and deadlines are to be announced.</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Committees -->
-        <section class="section" id="committees">
+        <section class="section tinted" id="committees">
             <div class="wrap">
-                <div class="cols">
-                    <div>
-                        <p class="eyebrow">Organization</p>
-                        <h2>Committees</h2>
-                    </div>
-                    <div class="section-body">
+                <div class="section-head">
+                    <p class="eyebrow">Organization</p>
+                    <h2>Committees</h2>
+                </div>
 
-                        <div class="subsection">
-                            <h3>Founders</h3>
-                            <ul class="people">
-                                <li class="person">
-                                    <img src="static/images/nenad.webp" alt="" width="96" height="96"
-                                        loading="lazy">
-                                    <p class="name">Nenad Mladenović</p>
-                                    <p class="affil">1951–2022</p>
-                                </li>
-                                <li class="person">
-                                    <img src="static/images/hansen_square.webp" alt="" width="96" height="96"
-                                        loading="lazy">
-                                    <p class="name">Pierre Hansen</p>
-                                    <p class="affil">1940–2025</p>
-                                </li>
-                            </ul>
-                        </div>
+                <div class="subsection">
+                    <h3>Founders</h3>
+                    <ul class="people">
+                        <li class="person">
+                            <img src="static/images/nenad.webp" alt="" width="96" height="96" loading="lazy">
+                            <p class="name">Nenad Mladenović</p>
+                            <p class="affil">1951–2022</p>
+                        </li>
+                        <li class="person">
+                            <img src="static/images/hansen_square.webp" alt="" width="96" height="96" loading="lazy">
+                            <p class="name">Pierre Hansen</p>
+                            <p class="affil">1940–2025</p>
+                        </li>
+                    </ul>
+                </div>
 
-                        <div class="subsection">
-                            <h3>Conference chairs</h3>
-                            <ul class="people">
-                                <li class="person">
-                                    <img src="static/images/tatjana_davidovic.webp" alt="" width="96" height="96"
-                                        loading="lazy">
-                                    <p class="name">Tatjana Davidović</p>
-                                    <p class="affil">Research Professor<br>Mathematical Institute SASA, Belgrade, Serbia</p>
-                                </li>
-                                <li class="person">
-                                    <img src="static/images/dragan.webp" alt="" width="96" height="96"
-                                        loading="lazy">
-                                    <p class="name">Dragan Urošević</p>
-                                    <p class="affil">Research Professor<br>Mathematical Institute SASA, Belgrade, Serbia</p>
-                                </li>
-                            </ul>
-                        </div>
 
-                        <div class="subsection">
-                            <h3>Steering committee</h3>
-                            <ul class="people">
-                                <li class="person">
-                                    <img src="static/images/aloise.webp" alt="" width="96" height="96"
-                                        loading="lazy">
-                                    <p class="name">Daniel Aloise</p>
-                                    <p class="affil">Full Professor<br>Polytechnique Montréal, Canada</p>
-                                </li>
-                                <li class="person">
-                                    <img src="static/images/eduardo.webp" alt="" width="96" height="96"
-                                        loading="lazy">
-                                    <p class="name">Eduardo G. Pardo</p>
-                                    <p class="affil">Full Professor<br>Universidad Rey Juan Carlos, Spain</p>
-                                </li>
-                                <li class="person">
-                                    <img src="static/images/moreno.webp" alt="" width="96" height="96"
-                                        loading="lazy">
-                                    <p class="name">José Andrés Moreno Pérez</p>
-                                    <p class="affil">Full Professor<br>Universidad de La Laguna, Spain</p>
-                                </li>
-                                <li class="person">
-                                    <img src="static/images/angelo.webp" alt="" width="96" height="96"
-                                        loading="lazy">
-                                    <p class="name">Angelo Sifaleras</p>
-                                    <p class="affil">Full Professor<br>University of Macedonia, Greece</p>
-                                </li>
-                                <li class="person">
-                                    <img src="static/images/rachid.webp" alt="" width="96" height="96"
-                                        loading="lazy">
-                                    <p class="name">Rachid Benmansour</p>
-                                    <p class="affil">Professor<br>INSEA, Morocco</p>
-                                </li>
-                            </ul>
-                        </div>
+                <div class="subsection">
+                    <h3>Steering committee</h3>
+                    <ul class="people">
+                        <li class="person">
+                            <img src="static/images/aloise.webp" alt="" width="96" height="96" loading="lazy">
+                            <p class="name">Daniel Aloise</p>
+                            <p class="affil">Full Professor<br>Polytechnique Montréal, Canada</p>
+                        </li>
+                        <li class="person">
+                            <img src="static/images/eduardo.webp" alt="" width="96" height="96" loading="lazy">
+                            <p class="name">Eduardo G. Pardo</p>
+                            <p class="affil">Full Professor<br>Universidad Rey Juan Carlos, Spain</p>
+                        </li>
+                        <li class="person">
+                            <img src="static/images/moreno.webp" alt="" width="96" height="96" loading="lazy">
+                            <p class="name">José Andrés Moreno Pérez</p>
+                            <p class="affil">Full Professor<br>Universidad de La Laguna, Spain</p>
+                        </li>
+                        <li class="person">
+                            <img src="static/images/angelo.webp" alt="" width="96" height="96" loading="lazy">
+                            <p class="name">Angelo Sifaleras</p>
+                            <p class="affil">Full Professor<br>University of Macedonia, Greece</p>
+                        </li>
+                        <li class="person">
+                            <img src="static/images/rachid.webp" alt="" width="96" height="96" loading="lazy">
+                            <p class="name">Rachid Benmansour</p>
+                            <p class="affil">Professor<br>INSEA, Morocco</p>
+                        </li>
+                    </ul>
+                </div>
 
-                        <div class="subsection">
-                            <h3>Organizing committee</h3>
-                            <ul class="people">
-                                <li class="person">
-                                    <p class="name">Tatjana Davidović</p>
-                                    <p class="affil">Mathematical Institute SASA, Belgrade, Serbia</p>
-                                </li>
-                                <li class="person">
-                                    <p class="name">Dragan Urošević</p>
-                                    <p class="affil">Mathematical Institute SASA, Belgrade, Serbia</p>
-                                </li>
-                                <li class="person">
-                                    <p class="name">Zorica Stanimirović</p>
-                                    <p class="affil">University of Belgrade, Serbia</p>
-                                </li>
-                                <li class="person">
-                                    <p class="name">Milan Dražić</p>
-                                    <p class="affil">University of Belgrade, Serbia</p>
-                                </li>
-                            </ul>
-                        </div>
+                <div class="subsection">
+                    <h3>Conference chairs</h3>
+                    <ul class="people">
+                        <li class="person">
+                            <img src="static/images/tatjana_davidovic.webp" alt="" width="96" height="96" loading="lazy">
+                            <p class="name">Tatjana Davidović</p>
+                            <p class="affil">Research Professor<br>Mathematical Institute SASA, Belgrade, Serbia</p>
+                        </li>
+                        <li class="person">
+                            <img src="static/images/dragan.webp" alt="" width="96" height="96" loading="lazy">
+                            <p class="name">Dragan Urošević</p>
+                            <p class="affil">Research Professor<br>Mathematical Institute SASA, Belgrade, Serbia</p>
+                        </li>
+                    </ul>
+                </div>
 
-                        <div class="subsection">
-                            <h3>Programme committee</h3>
-                            <p>To be announced.</p>
-                        </div>
+                <div class="subsection">
+                    <h3>Organizing committee</h3>
+                    <ul class="people">
+                        <li class="person">
+                            <p class="name">Tatjana Davidović</p>
+                            <p class="affil">Mathematical Institute SASA, Belgrade, Serbia</p>
+                        </li>
+                        <li class="person">
+                            <p class="name">Dragan Urošević</p>
+                            <p class="affil">Mathematical Institute SASA, Belgrade, Serbia</p>
+                        </li>
+                        <li class="person">
+                            <p class="name">Zorica Stanimirović</p>
+                            <p class="affil">University of Belgrade, Serbia</p>
+                        </li>
+                        <li class="person">
+                            <p class="name">Milan Dražić</p>
+                            <p class="affil">University of Belgrade, Serbia</p>
+                        </li>
+                    </ul>
+                </div>
 
-                    </div>
+                <div class="subsection">
+                    <h3>Programme committee</h3>
+                    <p>To be announced.</p>
                 </div>
             </div>
         </section>
@@ -917,41 +1057,35 @@
         <!-- Sponsors -->
         <section class="section" id="sponsors">
             <div class="wrap">
-                <div class="cols">
-                    <div>
-                        <p class="eyebrow">Support</p>
-                        <h2>Sponsors</h2>
-                    </div>
-                    <div class="section-body">
-                        <ul class="sponsors">
-                            <li>
-                                <p class="name" style="font-family:var(--serif);font-size:17px;font-weight:600;margin:0">
-                                    <a href="https://www.sanu.ac.rs/en/" target="_blank" rel="noopener">Serbian Academy
-                                        of Sciences and Arts</a>
-                                </p>
-                                <p class="affil">Host institution, Belgrade</p>
-                            </li>
-                        </ul>
+                <div class="section-head">
+                    <p class="eyebrow">Support</p>
+                    <h2>Sponsors</h2>
+                </div>
+                <div class="card-grid two">
+                    <div class="card sponsor-card">
+                        <p style="margin:0">
+                            <a href="https://www.sanu.ac.rs/en/" target="_blank" rel="noopener">Serbian Academy of
+                                Sciences and Arts</a>
+                        </p>
+                        <p class="role">Host institution, Belgrade</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Contact -->
-        <section class="section" id="contact">
+        <section class="section tinted" id="contact">
             <div class="wrap">
-                <div class="cols">
-                    <div>
-                        <p class="eyebrow">Enquiries</p>
-                        <h2>Contact</h2>
-                    </div>
-                    <div class="section-body">
-                        <p>For questions about ICVNS 2027, please write to the conference chairs at the Mathematical
-                            Institute of the Serbian Academy of Sciences and Arts.</p>
-                        <p>Information on the co-located event is available on the <a
-                                href="https://www.mi.sanu.ac.rs/~ai_conf/" target="_blank" rel="noopener">Artificial
-                                Intelligence Conference</a> website.</p>
-                    </div>
+                <div class="section-head">
+                    <p class="eyebrow">Enquiries</p>
+                    <h2>Contact</h2>
+                </div>
+                <div class="section-body prose">
+                    <p>For questions about ICVNS 2027, please write to the conference chairs at the Mathematical
+                        Institute of the Serbian Academy of Sciences and Arts.</p>
+                    <p>Information on the co-located event is available on the <a
+                            href="https://www.mi.sanu.ac.rs/~ai_conf/" target="_blank" rel="noopener">Artificial
+                            Intelligence Conference</a> website.</p>
                 </div>
             </div>
         </section>
@@ -960,7 +1094,7 @@
 
     <footer>
         <div class="wrap">
-            <p>© 2026 ICVNS — International Conference on Variable Neighborhood Search</p>
+            <p><strong>ICVNS 2027</strong> — International Conference on Variable Neighborhood Search</p>
             <p>Belgrade, Serbia · 5–8 October 2027</p>
         </div>
     </footer>
