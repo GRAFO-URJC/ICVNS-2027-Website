@@ -8,7 +8,7 @@
     <title>ICVNS 2027 — International Conference on Variable Neighborhood Search, Belgrade</title>
 
     <meta name="description"
-        content="The 12th International Conference on Variable Neighborhood Search (ICVNS 2027) takes place 5–8 October 2027 at the Serbian Academy of Sciences and Arts in Belgrade, Serbia, jointly with the Artificial Intelligence Conference.">
+        content="The 12th International Conference on Variable Neighborhood Search (ICVNS 2027) takes place 5–8 October 2027 at the Serbian Academy of Sciences and Arts in Belgrade, Serbia.">
     <meta name="author" content="ICVNS 2027 Organizing Committee">
     <meta name="robots" content="index, follow">
     <meta http-equiv="content-language" content="en-US">
@@ -24,7 +24,7 @@
     <meta property="og:url" content="https://2027.icvns.com/">
     <meta property="og:title" content="ICVNS 2027 — International Conference on Variable Neighborhood Search">
     <meta property="og:description"
-        content="5–8 October 2027, Serbian Academy of Sciences and Arts, Belgrade, Serbia. Held jointly with the Artificial Intelligence Conference.">
+        content="5–8 October 2027, Serbian Academy of Sciences and Arts, Belgrade, Serbia. Plenary lecture by Prof. M. Grazia Speranza.">
     <meta property="og:image" content="https://2027.icvns.com/static/images/icvns-generic.webp">
 
     <!-- Twitter -->
@@ -33,7 +33,7 @@
     <meta property="twitter:url" content="https://2027.icvns.com/">
     <meta name="twitter:title" content="ICVNS 2027 — International Conference on Variable Neighborhood Search">
     <meta name="twitter:description"
-        content="5–8 October 2027, Serbian Academy of Sciences and Arts, Belgrade, Serbia. Held jointly with the Artificial Intelligence Conference.">
+        content="5–8 October 2027, Serbian Academy of Sciences and Arts, Belgrade, Serbia. Plenary lecture by Prof. M. Grazia Speranza.">
     <meta name="twitter:image" content="https://2027.icvns.com/static/images/icvns-generic.webp">
 
     <link rel="canonical" href="https://2027.icvns.com/">
@@ -439,7 +439,17 @@
         .hero-art figcaption {
             margin-top: 48px;
             font-size: 13px;
-            color: rgba(255, 255, 255, 0.6);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .hero-art figcaption a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .hero-art figcaption a:hover {
+            color: var(--amber);
         }
 
         /* ---- Sections ---- */
@@ -628,6 +638,84 @@
             border-bottom: 2px solid var(--line);
         }
 
+        .speaker-affil {
+            font-size: 14px;
+            color: var(--muted);
+            margin-top: -4px;
+        }
+
+        .speaker-affil strong {
+            color: var(--ink);
+        }
+
+        .talk-head {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .talk-head img {
+            width: 120px;
+            height: 120px;
+            flex-shrink: 0;
+            object-fit: cover;
+            border: 1px solid var(--frame);
+        }
+
+        @media (max-width: 520px) {
+            .talk-head {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        .card-grid .span-all {
+            grid-column: 1 / -1;
+        }
+
+        .talk-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px 40px;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid var(--line);
+        }
+
+        @media (min-width: 860px) {
+            .talk-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .pc-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            columns: 3 260px;
+            column-gap: 40px;
+        }
+
+        .pc-list li {
+            break-inside: avoid;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--line);
+            line-height: 1.45;
+        }
+
+        .pc-name {
+            display: block;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .pc-affil {
+            display: block;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
         /* ---- Venue ---- */
 
         .venue-grid {
@@ -760,6 +848,7 @@
             <nav aria-label="Primary">
                 <ul>
                     <li><a href="#about">About</a></li>
+                    <li><a href="#plenary">Speakers</a></li>
                     <li><a href="#dates">Important dates</a></li>
                     <li><a href="#venue">Venue</a></li>
                     <li><a href="#publications">Publications</a></li>
@@ -780,9 +869,8 @@
                     <div>
                         <span class="badge">12th edition · Belgrade, Serbia</span>
                         <h1>International Conference on Variable Neighborhood Search</h1>
-                        <p class="lede">Held jointly with the <a href="https://www.mi.sanu.ac.rs/~ai_conf/"
-                                target="_blank" rel="noopener">Artificial Intelligence Conference</a> of the Serbian
-                            Academy of Sciences and Arts.</p>
+                        <p class="lede">The main forum for research on Variable Neighborhood Search and metaheuristics,
+                            hosted by the Serbian Academy of Sciences and Arts in Belgrade.</p>
 
                         <div class="hero-facts">
                             <div class="fact-chip">
@@ -792,23 +880,34 @@
                             <div class="fact-chip">
                                 <span class="k">Venue</span>
                                 <span class="v">Serbian Academy of Sciences and Arts</span>
-                                <span class="s">Knez Mihailova 35, Belgrade</span>
+                                <span class="s">Belgrade, Serbia</span>
+                            </div>
+                            <div class="fact-chip">
+                                <span class="k">Submission deadline</span>
+                                <span class="v">31 May 2027</span>
                             </div>
                         </div>
 
                         <div class="btn-row">
                             <a class="btn btn-primary" href="#dates">Important dates</a>
                             <a class="btn btn-ghost" href="#about">About the conference</a>
-                            <span class="btn-note">Call for papers and registration to be announced.</span>
+                            <span class="btn-note">Call for papers and registration details to be announced.</span>
                         </div>
                     </div>
 
                     <figure class="hero-art">
                         <div class="frame">
-                            <img src="static/images/oil.jpg" width="680" height="548"
-                                alt="Painting of the Belgrade cityscape in blue and ochre tones.">
+                            <picture>
+                                <source srcset="static/images/sanu_hero.webp" type="image/webp">
+                                <img src="static/images/sanu_hero.jpg" width="960" height="980"
+                                    alt="The ornate corner façade and dome of the Serbian Academy of Sciences and Arts palace on Knez Mihailova street, under a clear blue sky.">
+                            </picture>
                         </div>
-                        <figcaption>ICVNS 2027 · Belgrade</figcaption>
+                        <figcaption>Palace of the Serbian Academy of Sciences and Arts, Belgrade. Photo: <a
+                                href="https://commons.wikimedia.org/wiki/File:Palata_Srpske_akademije_nauka_(SANU),_Beograd_06.jpg"
+                                target="_blank" rel="noopener">Zoran Cvetković</a>, <a
+                                href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank"
+                                rel="noopener">CC BY-SA 3.0</a>.</figcaption>
                     </figure>
                 </div>
             </div>
@@ -827,9 +926,9 @@
                         for advances in <strong>Variable Neighborhood Search (VNS)</strong> and its applications
                         across combinatorial and global optimization, machine learning, logistics and scheduling.</p>
                     <p>The twelfth edition will be held in <strong>Belgrade, Serbia, from 5 to 8 October 2027</strong>,
-                        at the Serbian Academy of Sciences and Arts. It is organized jointly with the <a
-                            href="https://www.mi.sanu.ac.rs/~ai_conf/" target="_blank" rel="noopener">Artificial
-                            Intelligence Conference</a>, held at the same venue.</p>
+                        at the Serbian Academy of Sciences and Arts. The programme will include a plenary lecture by
+                        Prof. M. Grazia Speranza (University of Brescia) and a tutorial lecture by a member of the
+                        Spanish VNS research group.</p>
                     <p>Details on the call for papers, submission format, registration and programme will be
                         published on this page as they are confirmed.</p>
                 </div>
@@ -841,11 +940,61 @@
             <div class="wrap">
                 <div class="section-head">
                     <p class="eyebrow">Programme</p>
-                    <h2>Plenary talk</h2>
+                    <h2>Invited lectures</h2>
                 </div>
-                <div class="section-body prose">
-                    <p>The plenary speaker for ICVNS 2027 is to be determined. The name, title and abstract of the
-                        talk will be published here once confirmed.</p>
+                <div class="card-grid two">
+                    <article class="card span-all">
+                        <div class="talk-head">
+                            <picture>
+                                <source srcset="static/images/speranza_square.webp" type="image/webp">
+                                <img src="static/images/speranza_square.jpg" alt="Portrait of M. Grazia Speranza"
+                                    width="120" height="120" loading="lazy">
+                            </picture>
+                            <div>
+                                <p class="label">Plenary lecture</p>
+                                <h3>Optimization in transportation and logistics: trends and research ideas</h3>
+                                <p class="speaker-affil"><strong>Prof. M. Grazia Speranza</strong> · Department of
+                                    Economics and Management, University of Brescia, Italy</p>
+                            </div>
+                        </div>
+                        <div class="talk-grid">
+                            <div>
+                                <p class="label">Abstract</p>
+                                <p>Technological advancements over the past few decades are transforming the way
+                                    people travel and goods are distributed. Today, a systemic approach to
+                                    problem-solving and the use of advanced analytical methods are more essential
+                                    than ever. In this talk, I will explore some trends, including the use of
+                                    machine learning, in the application of optimization models and algorithms to
+                                    problems in transportation and logistics with examples of projects from my own
+                                    research experience.</p>
+                            </div>
+                            <div>
+                                <p class="label">About the speaker</p>
+                                <p>M. Grazia Speranza is full professor of Operations Research at the University of
+                                    Brescia. She served as President of the International Federation of Operational
+                                    Research Societies (IFORS), of the association of European Operational Research
+                                    Societies (EURO) and of the Transportation Science and Logistics (TSL) society of
+                                    INFORMS.</p>
+                                <p>Her research is in the area of mixed integer programming and combinatorial
+                                    optimization, with a focus on applications to transportation and logistics. She
+                                    is author of more than 200 papers and is cited in the &ldquo;World&rsquo;s 2% Top
+                                    Scientists&rdquo; ranking. She was awarded the Laurea honoris causa by the
+                                    University of Freiburg, Switzerland. She is a member of the Academy of Sciences
+                                    of the University of Bologna and was awarded as an Italian Knowledge Leader by
+                                    the Convention Bureau Italia. In 2024 she received the EURO Gold Medal and was
+                                    named an INFORMS Fellow.</p>
+                                <p><a href="https://www.unibs.it/it/ugov/person/859" target="_blank"
+                                        rel="noopener">Profile at the University of Brescia →</a></p>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <p class="label">Tutorial lecture</p>
+                        <h3>Speaker to be announced</h3>
+                        <p class="speaker-affil">Spanish VNS research group</p>
+                        <p>The tutorial lecture will be delivered by a member of the Spanish VNS research group.
+                            Speaker, title and abstract will be published here once confirmed.</p>
+                    </article>
                 </div>
             </div>
         </section>
@@ -859,7 +1008,7 @@
                 </div>
                 <div class="table-scroll">
                     <table>
-                        <caption>Deadlines will be confirmed closer to the conference.</caption>
+                        <caption>Remaining dates will be confirmed closer to the conference.</caption>
                         <thead>
                             <tr>
                                 <th scope="col">Milestone</th>
@@ -873,7 +1022,7 @@
                             </tr>
                             <tr>
                                 <th scope="row">Submission deadline</th>
-                                <td><span class="pill-tba">To be announced</span></td>
+                                <td class="date-set">31 May 2027</td>
                             </tr>
                             <tr>
                                 <th scope="row">Notification of acceptance</th>
@@ -909,7 +1058,9 @@
                             11000 Belgrade<br>
                             Serbia
                         </address>
-                        <p style="margin-top:16px"><a
+                        <p style="margin-top:16px">Details on the exact location within the Academy will be
+                            available at the beginning of 2027.</p>
+                        <p><a
                                 href="https://www.openstreetmap.org/?mlat=44.8163&amp;mlon=20.4585#map=17/44.8163/20.4585"
                                 target="_blank" rel="noopener">Open in OpenStreetMap →</a></p>
 
@@ -1049,7 +1200,67 @@
 
                 <div class="subsection">
                     <h3>Programme committee</h3>
-                    <p>To be announced.</p>
+                    <ul class="pc-list">
+                        <li><span class="pc-name">Abraham Duarte</span> <span class="pc-affil">Universidad Rey Juan Carlos, Spain</span></li>
+                        <li><span class="pc-name">Ada Alvarez</span> <span class="pc-affil">Universidad Autónoma de Nuevo León, México</span></li>
+                        <li><span class="pc-name">Adriana Gabor</span> <span class="pc-affil">Khalifa University, U.A.E.</span></li>
+                        <li><span class="pc-name">Ali Allahverdi</span> <span class="pc-affil">Gazi University, Turkey</span></li>
+                        <li><span class="pc-name">Andrei Sleptchenko</span> <span class="pc-affil">Khalifa University, U.A.E.</span></li>
+                        <li><span class="pc-name">Angelo Sifaleras</span> <span class="pc-affil">University of Macedonia, Greece</span></li>
+                        <li><span class="pc-name">Anton Eremeev</span> <span class="pc-affil">Omsk State University, Russia</span></li>
+                        <li><span class="pc-name">Athanasios Migdalas</span> <span class="pc-affil">Luleå University of Technology, Sweden</span></li>
+                        <li><span class="pc-name">Bassem Jarboui</span> <span class="pc-affil">Hamdan Bin Mohammed Smart University, U.A.E.</span></li>
+                        <li><span class="pc-name">Celso Ribeiro</span> <span class="pc-affil">Universidade Federal Fluminense, Brazil</span></li>
+                        <li><span class="pc-name">Chandra Irawan</span> <span class="pc-affil">Nottingham University Business School, China</span></li>
+                        <li><span class="pc-name">Christos D. Tarantilis</span> <span class="pc-affil">Athens University of Economics and Business, Greece</span></li>
+                        <li><span class="pc-name">Cláudio Alves</span> <span class="pc-affil">University of Minho, Braga, Portugal</span></li>
+                        <li><span class="pc-name">Daniel Aloise</span> <span class="pc-affil">Polytechnique Montréal, Canada</span></li>
+                        <li><span class="pc-name">Dragan Urošević</span> <span class="pc-affil">Mathematical Institute SASA, Serbia</span></li>
+                        <li><span class="pc-name">Eduardo G. Pardo</span> <span class="pc-affil">Universidad Rey Juan Carlos, Spain</span></li>
+                        <li><span class="pc-name">Emilio Carrizosa</span> <span class="pc-affil">University of Seville, Spain</span></li>
+                        <li><span class="pc-name">Gilles Caporossi</span> <span class="pc-affil">HEC Montréal, Canada</span></li>
+                        <li><span class="pc-name">Günther Raidl</span> <span class="pc-affil">TU Wien, Austria</span></li>
+                        <li><span class="pc-name">Hasan Turan</span> <span class="pc-affil">University of New South Wales, Australia</span></li>
+                        <li><span class="pc-name">Isaac Lozano-Osorio</span> <span class="pc-affil">Universidad Rey Juan Carlos, Spain</span></li>
+                        <li><span class="pc-name">J. Manuel Colmenar</span> <span class="pc-affil">Universidad Rey Juan Carlos, Spain</span></li>
+                        <li><span class="pc-name">Jack Brimberg</span> <span class="pc-affil">Royal Military College, Kingston, Canada</span></li>
+                        <li><span class="pc-name">Javier Yuste</span> <span class="pc-affil">Universidad Rey Juan Carlos, Spain</span></li>
+                        <li><span class="pc-name">Jesús Sánchez-Oro</span> <span class="pc-affil">Universidad Rey Juan Carlos, Spain</span></li>
+                        <li><span class="pc-name">John Beasley</span> <span class="pc-affil">Brunel University London, UK</span></li>
+                        <li><span class="pc-name">José A. Moreno Pérez</span> <span class="pc-affil">University of La Laguna, Spain</span></li>
+                        <li><span class="pc-name">Jun Pei</span> <span class="pc-affil">Hefei University of Technology, China</span></li>
+                        <li><span class="pc-name">Karl Doerner</span> <span class="pc-affil">University of Vienna, Austria</span></li>
+                        <li><span class="pc-name">Kenneth Sörensen</span> <span class="pc-affil">University of Antwerp, Belgium</span></li>
+                        <li><span class="pc-name">Laureano Escudero</span> <span class="pc-affil">Universidad Rey Juan Carlos, Spain</span></li>
+                        <li><span class="pc-name">Leonidas Pitsoulis</span> <span class="pc-affil">Aristotle University of Thessaloniki, Greece</span></li>
+                        <li><span class="pc-name">Luiz Satoru Ochi</span> <span class="pc-affil">Fluminense Federal University, Brazil</span></li>
+                        <li><span class="pc-name">Marc Sevaux</span> <span class="pc-affil">University of Southern Brittany, France</span></li>
+                        <li><span class="pc-name">Marcone Jamilson Freitas Souza</span> <span class="pc-affil">UFOP, Brazil</span></li>
+                        <li><span class="pc-name">Michel Gendreau</span> <span class="pc-affil">Polytechnique Montréal, Canada</span></li>
+                        <li><span class="pc-name">Panos Pardalos</span> <span class="pc-affil">University of Florida, USA</span></li>
+                        <li><span class="pc-name">Patrick Siarry</span> <span class="pc-affil">Université Paris-Est Créteil, France</span></li>
+                        <li><span class="pc-name">Qiuhong Zhao</span> <span class="pc-affil">Beihang University, China</span></li>
+                        <li><span class="pc-name">Raca Todosijević</span> <span class="pc-affil">Université Polytechnique Hauts-de-France, France</span></li>
+                        <li><span class="pc-name">Rachid Benmansour</span> <span class="pc-affil">INSEA, Morocco</span></li>
+                        <li><span class="pc-name">Raja Jayaraman</span> <span class="pc-affil">New Mexico State University, USA</span></li>
+                        <li><span class="pc-name">Raúl Martín Santamaría</span> <span class="pc-affil">Universidad Rey Juan Carlos, Spain</span></li>
+                        <li><span class="pc-name">Richard Hartl</span> <span class="pc-affil">University of Vienna, Austria</span></li>
+                        <li><span class="pc-name">Rustam Mussabayev</span> <span class="pc-affil">National Institute of Information Security Development, Kazakhstan</span></li>
+                        <li><span class="pc-name">Said Salhi</span> <span class="pc-affil">University of Kent, UK</span></li>
+                        <li><span class="pc-name">Saïd Hanafi</span> <span class="pc-affil">Université Polytechnique Hauts-de-France, France</span></li>
+                        <li><span class="pc-name">Sergio Cavero</span> <span class="pc-affil">Universidad Rey Juan Carlos, Spain</span></li>
+                        <li><span class="pc-name">Sergio Consoli</span> <span class="pc-affil">European Commission, Joint Research Centre, Belgium</span></li>
+                        <li><span class="pc-name">Sergio Gil Borras</span> <span class="pc-affil">Universidad Politécnica de Madrid, Spain</span></li>
+                        <li><span class="pc-name">Sergio Pérez-Peló</span> <span class="pc-affil">Universidad Rey Juan Carlos, Spain</span></li>
+                        <li><span class="pc-name">Tatjana Davidović</span> <span class="pc-affil">Mathematical Institute SASA, Serbia</span></li>
+                        <li><span class="pc-name">Teodor G. Crainic</span> <span class="pc-affil">Université du Québec à Montréal, Canada</span></li>
+                        <li><span class="pc-name">Varvara Raskazzova</span> <span class="pc-affil">Moscow Aviation Institute, Russia</span></li>
+                        <li><span class="pc-name">Vera Kovačević-Vujčić</span> <span class="pc-affil">University of Belgrade, Serbia</span></li>
+                        <li><span class="pc-name">Vitor Nazário Coelho</span> <span class="pc-affil">Seiva Computação, Brazil</span></li>
+                        <li><span class="pc-name">Yannis Marinakis</span> <span class="pc-affil">Technical University of Crete, Greece</span></li>
+                        <li><span class="pc-name">Yuri Kochetov</span> <span class="pc-affil">Sobolev Institute of Mathematics, Russia</span></li>
+                        <li><span class="pc-name">Zorica Stanimirović</span> <span class="pc-affil">University of Belgrade, Serbia</span></li>
+                    </ul>
                 </div>
             </div>
         </section>
@@ -1083,9 +1294,6 @@
                 <div class="section-body prose">
                     <p>For questions about ICVNS 2027, please write to the conference chairs at the Mathematical
                         Institute of the Serbian Academy of Sciences and Arts.</p>
-                    <p>Information on the co-located event is available on the <a
-                            href="https://www.mi.sanu.ac.rs/~ai_conf/" target="_blank" rel="noopener">Artificial
-                            Intelligence Conference</a> website.</p>
                 </div>
             </div>
         </section>
