@@ -1,0 +1,7 @@
+# Local Netlify folder
+.netlify
+
+# Local tooling, not part of the site
+CLAUDE.md
+claude.sh
+justfile
